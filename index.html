@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COLAB STREAMING — Ideas que salen al aire</title>
+    <meta
+      name="description"
+      content="COLAB STREAMING: cuatro frecuencias, conversaciones en vivo y una comunidad que hace ruido bueno. Cover, Collage, Corta y Cosmos."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+
+  <body>
+    <!-- ===================================================================
+         PRELOADER / 4-COLOR FLUID SWEEP -> OFFICIAL COLAB LOGO ENTRANCE
+         =================================================================== -->
+    <div id="preloader" class="preloader is-active" role="status" aria-label="Cargando COLAB Streaming">
+      <!-- 4 slanted full-screen brand color ribbons that enter first & sweep smoothly across -->
+      <div class="preloader__ribbons" aria-hidden="true">
+        <span class="preloader__ribbon preloader__ribbon--mint"></span>
+        <span class="preloader__ribbon preloader__ribbon--pink"></span>
+        <span class="preloader__ribbon preloader__ribbon--yellow"></span>
+        <span class="preloader__ribbon preloader__ribbon--orange"></span>
+      </div>
+
+      <!-- Center official COLAB STREAMING lockup: 4 stripes lock in, then official text glides into place -->
+      <div class="preloader__stage" aria-label="COLAB Streaming">
+        <img
+          class="preloader__layer preloader__stripe preloader__stripe--1"
+          src="/images/colab-stripes.png"
+          alt=""
+          width="221"
+          height="78"
+        />
+        <img
+          class="preloader__layer preloader__stripe preloader__stripe--2"
+          src="/images/colab-stripes.png"
+          alt=""
+          width="221"
+          height="78"
+        />
+        <img
+          class="preloader__layer preloader__stripe preloader__stripe--3"
+          src="/images/colab-stripes.png"
+          alt=""
+          width="221"
+          height="78"
+        />
+        <img
+          class="preloader__layer preloader__stripe preloader__stripe--4"
+          src="/images/colab-stripes.png"
+          alt=""
+          width="221"
+          height="78"
+        />
+        <img
+          class="preloader__layer preloader__wordmark"
+          src="/images/colab-wordmark-light.png"
+          alt="COLAB STREAMING"
+          width="221"
+          height="78"
+        />
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         HEADER / NAVEGACIÓN
+         =================================================================== -->
+    <header id="site-header" class="site-header">
+      <div class="container site-header__inner">
+        <a href="#inicio" class="brand-logo" aria-label="COLAB Streaming — Inicio">
+          <img
+            src="/images/colab-logo-light.png"
+            alt="COLAB STREAMING"
+            width="221"
+            height="78"
+          />
+        </a>
+
+        <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+          <a href="#programas">Programas</a>
+          <a href="#episodios">Episodios</a>
+          <a href="#comunidad">La comunidad</a>
+          <a href="#grilla">Grilla semanal</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="pill-btn pill-btn--live" data-open-live="cover">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Ver en vivo</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="mobile-menu-btn"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- ===================================================================
+           CINEMATIC FULL-BLEED VIDEO HERO + THREE.JS FREQUENCY OVERLAY
+           =================================================================== -->
+      <section class="hero" id="hero-section">
+        <div class="hero__video-wrap" aria-hidden="true">
+          <video
+            id="hero-video"
+            class="hero__video"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            poster="/images/hero-video-poster.jpg"
+          >
+            <source src="/videos/hero-bg.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__grain" aria-hidden="true"></div>
+        <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <div class="hero__badge hero-reveal">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>ESTUDIO EN VIVO · 4 FRECUENCIAS</span>
+            </div>
+
+            <h1 class="hero__title hero-reveal">
+              <span class="hero__title-line">IDEAS QUE</span>
+              <span class="hero__title-line">SALEN</span>
+              <span class="hero__title-line">AL AIRE</span>
+            </h1>
+
+            <p class="hero__subtitle hero-reveal">
+              Hablar diferente. Pensar sin prejuicios y crear una comunidad que hace ruido bueno.
+            </p>
+
+            <div class="hero__ctas hero-reveal">
+              <a href="#programas" class="pill-btn pill-btn--solid">
+                <span>Explorar programas</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#comunidad" class="text-link text-link--mint">
+                <span>¿Qué es COLAB?</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="broadcast-module hero-reveal hero-reveal--card" aria-label="Transmisión en vivo actual">
+            <div class="broadcast-module__bar">
+              <span class="broadcast-module__live-tag">AHORA AL AIRE</span>
+              <span>18:00 — 20:00 HS</span>
+            </div>
+
+            <div class="broadcast-module__body">
+              <div class="broadcast-module__top">
+                <span class="broadcast-module__show">01 / COVER · ESTUDIO A</span>
+                <div class="broadcast-eq" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="broadcast-module__heading">LA CONVERSACIÓN<br />YA EMPEZÓ.</h2>
+                <p class="broadcast-module__desc">
+                  Dale play al canal y sumate al vivo desde el estudio.
+                </p>
+              </div>
+
+              <div class="broadcast-module__footer">
+                <div class="broadcast-module__host">
+                  <img
+                    class="broadcast-module__avatar"
+                    src="/images/host-mica.jpg"
+                    alt="Mica Ríos"
+                    width="32"
+                    height="32"
+                  />
+                  <span>Con <strong>Mica Ríos</strong></span>
+                </div>
+
+                <button type="button" class="broadcast-module__play" data-open-live="cover">
+                  <span aria-hidden="true">▶</span>
+                  <span>Sintonizar</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4-COLOR FREQUENCY STRIP DIVIDER
+           =================================================================== -->
+      <div class="freq-strip" aria-label="Accesos rápidos a las cuatro frecuencias">
+        <button
+          type="button"
+          class="freq-strip__item freq-strip__item--cover"
+          data-freq-index="0"
+          data-jump-filter="cover"
+        >
+          <span>01 / COVER</span>
+          <span class="freq-strip__arrow" aria-hidden="true">↘</span>
+        </button>
+        <button
+          type="button"
+          class="freq-strip__item freq-strip__item--collage"
+          data-freq-index="1"
+          data-jump-filter="collage"
+        >
+          <span>02 / COLLAGE</span>
+          <span class="freq-strip__arrow" aria-hidden="true">↘</span>
+        </button>
+        <button
+          type="button"
+          class="freq-strip__item freq-strip__item--corta"
+          data-freq-index="2"
+          data-jump-filter="corta"
+        >
+          <span>03 / CORTA</span>
+          <span class="freq-strip__arrow" aria-hidden="true">↘</span>
+        </button>
+        <button
+          type="button"
+          class="freq-strip__item freq-strip__item--cosmos"
+          data-freq-index="3"
+          data-jump-filter="cosmos"
+        >
+          <span>04 / COSMOS</span>
+          <span class="freq-strip__arrow" aria-hidden="true">↘</span>
+        </button>
+      </div>
+
+      <!-- ===================================================================
+           SECTION 2: CUATRO FRECUENCIAS — BOLD ART POSTERS + LIVE STUDIO TUNER
+           =================================================================== -->
+      <section id="programas" class="section-light frecuencias">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="micro-eyebrow">PROGRAMACIÓN ORIGINAL</span>
+              <h2 class="section-title">CUATRO FRECUENCIAS.<br />ENCONTRÁ LA TUYA.</h2>
+            </div>
+            <p class="section-head__note">
+              Pasá el cursor para previsualizar el estudio en movimiento o sintonizá cada frecuencia en vivo.
+            </p>
+          </div>
+
+          <!-- Interactive Live Frequency Tuner Bar + Real-time Spectrum Canvas -->
+          <div class="tuner-bar reveal" role="region" aria-label="Sintonizador interactivo de frecuencias">
+            <div class="tuner-bar__channels" role="group" aria-label="Elegir frecuencia">
+              <button type="button" class="tuner-pill is-active" data-tuner-channel="cover" style="--pill-color: #6EC3A7" aria-pressed="true">
+                01 · COVER
+              </button>
+              <button type="button" class="tuner-pill" data-tuner-channel="collage" style="--pill-color: #FD6402" aria-pressed="false">
+                02 · COLLAGE
+              </button>
+              <button type="button" class="tuner-pill" data-tuner-channel="corta" style="--pill-color: #FB5C93" aria-pressed="false">
+                03 · CORTA
+              </button>
+              <button type="button" class="tuner-pill" data-tuner-channel="cosmos" style="--pill-color: #FDB302" aria-pressed="false">
+                04 · COSMOS
+              </button>
+            </div>
+
+            <div class="tuner-bar__viz">
+              <div class="tuner-bar__readout">
+                <strong id="tuner-hz">94.2 MHz · COVER</strong>
+                <span id="tuner-vibe">Indie · Sesiones acústicas · Cultura viva</span>
+              </div>
+              <canvas id="tuner-spectrum" class="tuner-spectrum" width="260" height="40" aria-hidden="true"></canvas>
+            </div>
+
+            <button id="tuner-audio-btn" type="button" class="tuner-audio-btn">
+              ▶ Escuchar señal
+            </button>
+          </div>
+
+          <!-- 4 Redesigned Cinematic Editorial Poster Cards (3D tilt + hover video preview) -->
+          <div class="freq-grid">
+            <article
+              class="freq-poster freq-poster--cover tilt-card reveal"
+              data-freq-index="0"
+              data-tuner-card="cover"
+              data-hover-video
+              data-open-live="cover"
+              data-cursor="SINTONIZAR ▶"
+              data-cursor-color="#6EC3A7"
+              tabindex="0"
+            >
+              <div class="freq-poster__media">
+                <img src="/images/freq-cover.jpg" alt="COVER — Música y cultura en vivo" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-mixer.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="freq-poster__spotlight" aria-hidden="true"></div>
+                <div class="freq-poster__shade" aria-hidden="true"></div>
+              </div>
+
+              <div class="freq-poster__top">
+                <span class="freq-poster__mhz">94.2 MHz</span>
+                <span class="freq-poster__cat">MÚSICA &amp; CULTURA</span>
+              </div>
+
+              <div class="freq-poster__content">
+                <div class="freq-poster__title-row">
+                  <h3 class="freq-poster__name">COVER</h3>
+                  <span class="freq-poster__arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="freq-poster__tagline">
+                  Sonidos nuevos, sesiones en estudio y charlas sin filtro sobre la escena.
+                </p>
+                <div class="freq-poster__foot">
+                  <span>LUN · 18:00 HS</span>
+                  <span class="freq-poster__host-tag">Con Mica Ríos</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="freq-poster freq-poster--collage tilt-card reveal"
+              data-freq-index="1"
+              data-tuner-card="collage"
+              data-hover-video
+              data-open-live="collage"
+              data-cursor="SINTONIZAR ▶"
+              data-cursor-color="#FD6402"
+              tabindex="0"
+            >
+              <div class="freq-poster__media">
+                <img src="/images/freq-collage.jpg" alt="COLLAGE — Diseño y arte visual" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-xlr.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="freq-poster__spotlight" aria-hidden="true"></div>
+                <div class="freq-poster__shade" aria-hidden="true"></div>
+              </div>
+
+              <div class="freq-poster__top">
+                <span class="freq-poster__mhz">98.6 MHz</span>
+                <span class="freq-poster__cat">DISEÑO &amp; ARTE</span>
+              </div>
+
+              <div class="freq-poster__content">
+                <div class="freq-poster__title-row">
+                  <h3 class="freq-poster__name">COLLAGE</h3>
+                  <span class="freq-poster__arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="freq-poster__tagline">
+                  Procesos creativos, dirección de arte, tipografía y cultura visual contemporánea.
+                </p>
+                <div class="freq-poster__foot">
+                  <span>MAR · 19:00 HS</span>
+                  <span class="freq-poster__host-tag">Con Joaco Méndez</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="freq-poster freq-poster--corta tilt-card reveal"
+              data-freq-index="2"
+              data-tuner-card="corta"
+              data-hover-video
+              data-open-live="corta"
+              data-cursor="SINTONIZAR ▶"
+              data-cursor-color="#FB5C93"
+              tabindex="0"
+            >
+              <div class="freq-poster__media">
+                <img src="/images/freq-corta.jpg" alt="CORTA — Cine y series" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-lens.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="freq-poster__spotlight" aria-hidden="true"></div>
+                <div class="freq-poster__shade" aria-hidden="true"></div>
+              </div>
+
+              <div class="freq-poster__top">
+                <span class="freq-poster__mhz">101.4 MHz</span>
+                <span class="freq-poster__cat">CINE &amp; SERIES</span>
+              </div>
+
+              <div class="freq-poster__content">
+                <div class="freq-poster__title-row">
+                  <h3 class="freq-poster__name">CORTA</h3>
+                  <span class="freq-poster__arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="freq-poster__tagline">
+                  Películas obsesivas, bandas sonoras, reseñas sin spoilers y detrás de cámara.
+                </p>
+                <div class="freq-poster__foot">
+                  <span>JUE · 20:00 HS</span>
+                  <span class="freq-poster__host-tag">Con Juli Acosta</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="freq-poster freq-poster--cosmos tilt-card reveal"
+              data-freq-index="3"
+              data-tuner-card="cosmos"
+              data-hover-video
+              data-open-live="cosmos"
+              data-cursor="SINTONIZAR ▶"
+              data-cursor-color="#FDB302"
+              tabindex="0"
+            >
+              <div class="freq-poster__media">
+                <img src="/images/freq-cosmos.jpg" alt="COSMOS — Ciencia, tecnología y futuro" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-desk.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="freq-poster__spotlight" aria-hidden="true"></div>
+                <div class="freq-poster__shade" aria-hidden="true"></div>
+              </div>
+
+              <div class="freq-poster__top">
+                <span class="freq-poster__mhz">106.8 MHz</span>
+                <span class="freq-poster__cat">CIENCIA &amp; TECH</span>
+              </div>
+
+              <div class="freq-poster__content">
+                <div class="freq-poster__title-row">
+                  <h3 class="freq-poster__name">COSMOS</h3>
+                  <span class="freq-poster__arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="freq-poster__tagline">
+                  Tecnología cotidiana, inteligencia artificial, futuro cercano y preguntas grandes.
+                </p>
+                <div class="freq-poster__foot">
+                  <span>VIE · 18:00 HS</span>
+                  <span class="freq-poster__host-tag">Con Santi Ferrer</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           KINETIC BROADCAST TICKER MARQUEE
+           =================================================================== -->
+      <div class="studio-ticker" aria-hidden="true">
+        <div class="studio-ticker__track">
+          <span><i style="background:#6EC3A7"></i> COVER · LUNES 18 HS</span>
+          <span><i style="background:#FD6402"></i> COLLAGE · MARTES 19 HS</span>
+          <span><i style="background:#FB5C93"></i> CORTA · JUEVES 20 HS</span>
+          <span><i style="background:#FDB302"></i> COSMOS · VIERNES 18 HS</span>
+          <span><i style="background:#6EC3A7"></i> IDEAS QUE SALEN AL AIRE</span>
+          <span><i style="background:#FD6402"></i> ESTUDIO EN VIVO HD</span>
+          <span><i style="background:#6EC3A7"></i> COVER · LUNES 18 HS</span>
+          <span><i style="background:#FD6402"></i> COLLAGE · MARTES 19 HS</span>
+          <span><i style="background:#FB5C93"></i> CORTA · JUEVES 20 HS</span>
+          <span><i style="background:#FDB302"></i> COSMOS · VIERNES 18 HS</span>
+          <span><i style="background:#6EC3A7"></i> IDEAS QUE SALEN AL AIRE</span>
+          <span><i style="background:#FD6402"></i> ESTUDIO EN VIVO HD</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           SECTION 3: SEGUÍ LA CONVERSACIÓN — VIDEO BENTO SHOWCASE (6 VIDEOS)
+           =================================================================== -->
+      <section id="episodios" class="section-dark episodios">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="micro-eyebrow">ARCHIVO EN VIDEO · ON DEMAND</span>
+              <h2 class="section-title">SEGUÍ LA<br />CONVERSACIÓN.</h2>
+            </div>
+            <button id="all-episodes-btn" type="button" class="pill-btn">
+              <span>Ver archivo completo</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Filtrar episodios por programa">
+            <button type="button" class="filter-tab is-active" data-filter="todos" aria-pressed="true">
+              Todos (6)
+            </button>
+            <button type="button" class="filter-tab" data-filter="cover" aria-pressed="false">
+              Cover
+            </button>
+            <button type="button" class="filter-tab" data-filter="collage" aria-pressed="false">
+              Collage
+            </button>
+            <button type="button" class="filter-tab" data-filter="corta" aria-pressed="false">
+              Corta
+            </button>
+            <button type="button" class="filter-tab" data-filter="cosmos" aria-pressed="false">
+              Cosmos
+            </button>
+          </div>
+
+          <!-- Asymmetric Modern Video Bento Grid -->
+          <div class="video-bento">
+            <!-- Featured Wide Video Card (auto-playing preview) -->
+            <article
+              class="vcard vcard--featured tilt-card reveal"
+              data-tilt="4"
+              data-category="cover"
+              data-open-episode="ep1"
+              data-cursor="VER VIDEO ▶"
+              data-cursor-color="#6EC3A7"
+              tabindex="0"
+            >
+              <div class="vcard__media">
+                <img src="/images/ep-onair.jpg" alt="Botón ON AIR iluminado en la consola de Cover" loading="lazy" />
+                <video
+                  id="featured-bento-video"
+                  class="vcard__video vcard__video--always"
+                  src="/videos/clip-onair.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="vcard__gradient" aria-hidden="true"></div>
+                <div class="vcard__top">
+                  <span class="episode-tag episode-tag--cover">COVER · DESTACADO</span>
+                  <span class="vcard__pill">VIDEO HD · 48:12</span>
+                </div>
+                <div class="vcard__featured-body">
+                  <div class="vcard__meta-inline">
+                    <span>EP. 14</span>
+                    <span>·</span>
+                    <span>Hace 2 días</span>
+                    <span>·</span>
+                    <span>14.2K vistas</span>
+                  </div>
+                  <h3 class="vcard__title vcard__title--lg">
+                    ¿La inteligencia artificial también se equivoca?
+                  </h3>
+                  <p class="vcard__excerpt">
+                    Mica Ríos cruza música en estudio, ética creativa y los errores más insólitos de la IA en vivo.
+                  </p>
+                  <span class="vcard__cta">
+                    <span class="vcard__play-dot" aria-hidden="true">▶</span>
+                    <span>Reproducir episodio en video</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article
+              class="vcard tilt-card reveal"
+              data-tilt="5"
+              data-category="collage"
+              data-hover-video
+              data-open-episode="ep2"
+              data-cursor="VER VIDEO ▶"
+              data-cursor-color="#FD6402"
+              tabindex="0"
+            >
+              <div class="vcard__media">
+                <img src="/images/ep-xlr.jpg" alt="Conectando cable XLR naranja en el estudio Collage" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-xlr.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="vcard__gradient" aria-hidden="true"></div>
+                <div class="vcard__top">
+                  <span class="episode-tag episode-tag--collage">COLLAGE</span>
+                  <span class="vcard__pill">36:40</span>
+                </div>
+                <div class="vcard__play-center" aria-hidden="true"><span>▶</span></div>
+              </div>
+              <div class="vcard__body">
+                <div class="vcard__meta">
+                  <span>EP. 21 · 9.8K vistas</span>
+                  <span>Hace 4 días</span>
+                </div>
+                <h3 class="vcard__title">El diseño también tiene algo que decir.</h3>
+                <span class="vcard__link">Ver en video ↗</span>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article
+              class="vcard tilt-card reveal"
+              data-tilt="5"
+              data-category="corta"
+              data-hover-video
+              data-open-episode="ep3"
+              data-cursor="VER VIDEO ▶"
+              data-cursor-color="#FB5C93"
+              tabindex="0"
+            >
+              <div class="vcard__media">
+                <img src="/images/ep-lens.jpg" alt="Enfoque manual de lente cinematográfico en Corta" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-lens.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="vcard__gradient" aria-hidden="true"></div>
+                <div class="vcard__top">
+                  <span class="episode-tag episode-tag--corta">CORTA</span>
+                  <span class="vcard__pill">52:05</span>
+                </div>
+                <div class="vcard__play-center" aria-hidden="true"><span>▶</span></div>
+              </div>
+              <div class="vcard__body">
+                <div class="vcard__meta">
+                  <span>EP. 19 · 18.4K vistas</span>
+                  <span>Hace 6 días</span>
+                </div>
+                <h3 class="vcard__title">Esa película que no te podés sacar de la cabeza.</h3>
+                <span class="vcard__link">Ver en video ↗</span>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article
+              class="vcard tilt-card reveal"
+              data-tilt="5"
+              data-category="cosmos"
+              data-hover-video
+              data-open-episode="ep4"
+              data-cursor="VER VIDEO ▶"
+              data-cursor-color="#FDB302"
+              tabindex="0"
+            >
+              <div class="vcard__media">
+                <img src="/images/ep-future.jpg" alt="Túnel geométrico de luz futurista" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-desk.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="vcard__gradient" aria-hidden="true"></div>
+                <div class="vcard__top">
+                  <span class="episode-tag episode-tag--cosmos">COSMOS</span>
+                  <span class="vcard__pill">44:18</span>
+                </div>
+                <div class="vcard__play-center" aria-hidden="true"><span>▶</span></div>
+              </div>
+              <div class="vcard__body">
+                <div class="vcard__meta">
+                  <span>EP. 11 · 11.3K vistas</span>
+                  <span>Hace 1 semana</span>
+                </div>
+                <h3 class="vcard__title">¿Qué hay del otro lado del algoritmo?</h3>
+                <span class="vcard__link">Ver en video ↗</span>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article
+              class="vcard tilt-card reveal"
+              data-tilt="5"
+              data-category="cover"
+              data-hover-video
+              data-open-episode="ep5"
+              data-cursor="VER VIDEO ▶"
+              data-cursor-color="#6EC3A7"
+              tabindex="0"
+            >
+              <div class="vcard__media">
+                <img src="/images/ep-mic-session.jpg" alt="Micrófono en vivo en estudio Cover" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-headphones.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="vcard__gradient" aria-hidden="true"></div>
+                <div class="vcard__top">
+                  <span class="episode-tag episode-tag--cover">COVER · SESIÓN</span>
+                  <span class="vcard__pill">29:50</span>
+                </div>
+                <div class="vcard__play-center" aria-hidden="true"><span>▶</span></div>
+              </div>
+              <div class="vcard__body">
+                <div class="vcard__meta">
+                  <span>EP. 13 · 21.6K vistas</span>
+                  <span>Hace 9 días</span>
+                </div>
+                <h3 class="vcard__title">Sesión cruda: el sonido indie que viene en 2026.</h3>
+                <span class="vcard__link">Ver en video ↗</span>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article
+              class="vcard tilt-card reveal"
+              data-tilt="5"
+              data-category="collage"
+              data-hover-video
+              data-open-episode="ep6"
+              data-cursor="VER VIDEO ▶"
+              data-cursor-color="#FD6402"
+              tabindex="0"
+            >
+              <div class="vcard__media">
+                <img src="/images/ep-daw.jpg" alt="Estudio de producción audiovisual Collage" loading="lazy" />
+                <video
+                  class="card-preview-video"
+                  src="/videos/clip-desk.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <div class="vcard__gradient" aria-hidden="true"></div>
+                <div class="vcard__top">
+                  <span class="episode-tag episode-tag--collage">COLLAGE</span>
+                  <span class="vcard__pill">41:15</span>
+                </div>
+                <div class="vcard__play-center" aria-hidden="true"><span>▶</span></div>
+              </div>
+              <div class="vcard__body">
+                <div class="vcard__meta">
+                  <span>EP. 20 · 8.4K vistas</span>
+                  <span>Hace 2 semanas</span>
+                </div>
+                <h3 class="vcard__title">Cómo se construye una identidad visual que no envejece.</h3>
+                <span class="vcard__link">Ver en video ↗</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Multi-Format Audiovisual Hub: Instagram Reels (9:16) + Facebook Watch / Live (16:9) -->
+          <div id="redes" class="reels-block reveal">
+            <div class="reels-block__head">
+              <div>
+                <span class="micro-eyebrow">FORMATO MULTIPLATAFORMA · INSTAGRAM &amp; FACEBOOK</span>
+                <h3 class="reels-block__title">CONTENIDO AUDIOVISUAL EN REDES</h3>
+              </div>
+
+              <div class="social-filter-tabs" role="group" aria-label="Filtrar contenido audiovisual por red social">
+                <button type="button" class="social-tab is-active" data-social-filter="all" aria-pressed="true">
+                  Todos los formatos
+                </button>
+                <button type="button" class="social-tab" data-social-filter="instagram" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                    <circle cx="12" cy="12" r="4.2" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Instagram (9:16)</span>
+                </button>
+                <button type="button" class="social-tab" data-social-filter="facebook" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z" />
+                  </svg>
+                  <span>Facebook (16:9)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Instagram Vertical 9:16 Reels & Stories -->
+            <div class="social-group" data-social-group="instagram">
+              <div class="social-group__bar">
+                <span class="social-platform-badge social-platform-badge--ig">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                    <circle cx="12" cy="12" r="4.2" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>INSTAGRAM REELS &amp; STORIES · 9:16</span>
+                </span>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-group__link"
+                >
+                  @colab.streaming ↗
+                </a>
+              </div>
+
+              <div class="reels-grid">
+                <article
+                  class="reel-card tilt-card"
+                  data-tilt="5"
+                  data-hover-video
+                  data-open-reel="reel1"
+                  data-cursor="IG REEL ▶"
+                  data-cursor-color="#6EC3A7"
+                  tabindex="0"
+                >
+                  <img src="/images/reel-onair.jpg" alt="Instagram Reel: Presionando botón ON AIR en vivo" loading="lazy" />
+                  <video
+                    class="card-preview-video"
+                    src="/videos/reel-onair.mp4"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                  ></video>
+                  <div class="reel-card__shade" aria-hidden="true"></div>
+                  <div class="reel-card__top">
+                    <span class="episode-tag episode-tag--cover">IG REEL</span>
+                    <span class="reel-card__ratio">9:16</span>
+                  </div>
+                  <div class="reel-card__bottom">
+                    <span class="reel-card__stat">▶ 32.4K · 0:28</span>
+                    <h4>Apretando ON AIR: el segundo exacto antes del vivo.</h4>
+                  </div>
+                </article>
+
+                <article
+                  class="reel-card tilt-card"
+                  data-tilt="5"
+                  data-hover-video
+                  data-open-reel="reel2"
+                  data-cursor="IG REEL ▶"
+                  data-cursor-color="#FB5C93"
+                  tabindex="0"
+                >
+                  <img src="/images/reel-lens.jpg" alt="Instagram Reel: Ajuste de foco manual en cámara Sony del estudio" loading="lazy" />
+                  <video
+                    class="card-preview-video"
+                    src="/videos/reel-lens.mp4"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                  ></video>
+                  <div class="reel-card__shade" aria-hidden="true"></div>
+                  <div class="reel-card__top">
+                    <span class="episode-tag episode-tag--corta">IG REEL</span>
+                    <span class="reel-card__ratio">9:16</span>
+                  </div>
+                  <div class="reel-card__bottom">
+                    <span class="reel-card__stat">▶ 27.1K · 0:34</span>
+                    <h4>Foco manual 35mm y cámara lista en Estudio A.</h4>
+                  </div>
+                </article>
+
+                <article
+                  class="reel-card tilt-card"
+                  data-tilt="5"
+                  data-hover-video
+                  data-open-reel="reel3"
+                  data-cursor="IG STORY ▶"
+                  data-cursor-color="#FD6402"
+                  tabindex="0"
+                >
+                  <img src="/images/reel-console.jpg" alt="Instagram Story: Encendiendo consola del estudio" loading="lazy" />
+                  <video
+                    class="card-preview-video"
+                    src="/videos/reel-console.mp4"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                  ></video>
+                  <div class="reel-card__shade" aria-hidden="true"></div>
+                  <div class="reel-card__top">
+                    <span class="episode-tag episode-tag--collage">IG STORY</span>
+                    <span class="reel-card__ratio">9:16</span>
+                  </div>
+                  <div class="reel-card__bottom">
+                    <span class="reel-card__stat">▶ 19.8K · 0:22</span>
+                    <h4>Prendiendo consolas en el Estudio A.</h4>
+                  </div>
+                </article>
+
+                <article
+                  class="reel-card tilt-card"
+                  data-tilt="5"
+                  data-hover-video
+                  data-open-reel="reel4"
+                  data-cursor="IG REEL ▶"
+                  data-cursor-color="#FDB302"
+                  tabindex="0"
+                >
+                  <img src="/images/reel-mixer.jpg" alt="Instagram Reel: Subiendo los faders del mixer en vivo" loading="lazy" />
+                  <video
+                    class="card-preview-video"
+                    src="/videos/reel-mixer.mp4"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                  ></video>
+                  <div class="reel-card__shade" aria-hidden="true"></div>
+                  <div class="reel-card__top">
+                    <span class="episode-tag episode-tag--cosmos">IG REEL</span>
+                    <span class="reel-card__ratio">9:16</span>
+                  </div>
+                  <div class="reel-card__bottom">
+                    <span class="reel-card__stat">▶ 24.5K · 0:41</span>
+                    <h4>Faders arriba: así suena la mesa en vivo.</h4>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Instagram Editorial Feed & Stories Campaign Pieces -->
+              <div class="social-gallery-grid">
+                <article
+                  class="social-piece tilt-card"
+                  data-tilt="4"
+                  data-open-social="ig1"
+                  data-cursor="VER PIEZA ↗"
+                  data-cursor-color="#FB5C93"
+                  tabindex="0"
+                >
+                  <div class="social-piece__media">
+                    <img
+                      src="/images/social/social-que-se-viene-post.jpg"
+                      alt="Post Instagram: Qué es lo que se viene — Temporada 2026 de COLAB Streaming"
+                      loading="lazy"
+                    />
+                    <div class="social-piece__top">
+                      <span class="episode-tag episode-tag--corta">IG POST</span>
+                      <span class="reel-card__ratio">4:5</span>
+                    </div>
+                  </div>
+                  <div class="social-piece__body">
+                    <span class="social-piece__meta">@colab.streaming · Temporada 2026</span>
+                    <h4>¿Qué es lo que se viene?</h4>
+                  </div>
+                </article>
+
+                <article
+                  class="social-piece tilt-card"
+                  data-tilt="4"
+                  data-open-social="ig2"
+                  data-cursor="VER PIEZA ↗"
+                  data-cursor-color="#6EC3A7"
+                  tabindex="0"
+                >
+                  <div class="social-piece__media">
+                    <img
+                      src="/images/social/social-mobile-story.jpg"
+                      alt="Instagram Story: App y web mobile de COLAB Streaming con stickers"
+                      loading="lazy"
+                    />
+                    <div class="social-piece__top">
+                      <span class="episode-tag episode-tag--cover">IG STORY</span>
+                      <span class="reel-card__ratio">9:16</span>
+                    </div>
+                  </div>
+                  <div class="social-piece__body">
+                    <span class="social-piece__meta">@colab.streaming · Experiencia Mobile</span>
+                    <h4>Ideas que salen al aire en tu celular.</h4>
+                  </div>
+                </article>
+
+                <article
+                  class="social-piece tilt-card"
+                  data-tilt="4"
+                  data-open-social="ig3"
+                  data-cursor="VER PIEZA ↗"
+                  data-cursor-color="#FDB302"
+                  tabindex="0"
+                >
+                  <div class="social-piece__media">
+                    <img
+                      src="/images/social/social-host-stripes.jpg"
+                      alt="Post Instagram 1:1: Retrato en estudio con las 4 franjas de color COLAB"
+                      loading="lazy"
+                    />
+                    <div class="social-piece__top">
+                      <span class="episode-tag episode-tag--cosmos">IG FEED</span>
+                      <span class="reel-card__ratio">1:1</span>
+                    </div>
+                  </div>
+                  <div class="social-piece__body">
+                    <span class="social-piece__meta">@colab.streaming · Identidad</span>
+                    <h4>Cuatro frecuencias, una misma señal.</h4>
+                  </div>
+                </article>
+
+                <article
+                  class="social-piece tilt-card"
+                  data-tilt="4"
+                  data-open-social="ig4"
+                  data-cursor="VER LOOP ▶"
+                  data-cursor-color="#FD6402"
+                  tabindex="0"
+                >
+                  <div class="social-piece__media">
+                    <img
+                      src="/images/social/COLAB-Loop-CRT.gif"
+                      alt="GIF animado: Monitor retro CRT con logo COLAB Streaming"
+                      loading="lazy"
+                    />
+                    <div class="social-piece__top">
+                      <span class="episode-tag episode-tag--collage">IG GIF · LOOP</span>
+                      <span class="reel-card__ratio">4:5</span>
+                    </div>
+                  </div>
+                  <div class="social-piece__body">
+                    <span class="social-piece__meta">@colab.streaming · Estudio A</span>
+                    <h4>Prendemos la señal retro al aire.</h4>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Facebook Watch & Facebook Live (16:9 Long-Form & Live Clips) -->
+            <div class="social-group social-group--fb" data-social-group="facebook">
+              <div class="social-group__bar">
+                <span class="social-platform-badge social-platform-badge--fb">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z" />
+                  </svg>
+                  <span>FACEBOOK WATCH &amp; LIVE · 16:9</span>
+                </span>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-group__link"
+                >
+                  /ColabStreamingOK ↗
+                </a>
+              </div>
+
+              <div class="fb-video-grid">
+                <article
+                  class="fb-card tilt-card"
+                  data-tilt="4"
+                  data-hover-video
+                  data-open-episode="fb1"
+                  data-cursor="FB WATCH ▶"
+                  data-cursor-color="#60A5FA"
+                  tabindex="0"
+                >
+                  <div class="fb-card__media">
+                    <img src="/images/studio2-poster.jpg" alt="Facebook Watch: Mesa redonda en vivo desde Estudio A" loading="lazy" />
+                    <video
+                      class="card-preview-video"
+                      src="/videos/studio-video-2.mp4"
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      aria-hidden="true"
+                    ></video>
+                    <div class="vcard__gradient" aria-hidden="true"></div>
+                    <div class="vcard__top">
+                      <span class="fb-badge">FACEBOOK WATCH · 16:9</span>
+                      <span class="vcard__pill">18:45</span>
+                    </div>
+                    <div class="vcard__play-center" aria-hidden="true"><span>▶</span></div>
+                  </div>
+                  <div class="fb-card__body">
+                    <div class="vcard__meta">
+                      <span>COVER × COSMOS · 42.8K vistas</span>
+                      <span>840 comentarios</span>
+                    </div>
+                    <h4 class="vcard__title">
+                      Especial completo: detrás de consola y el futuro del streaming independiente.
+                    </h4>
+                    <span class="vcard__link">Ver video completo ↗</span>
+                  </div>
+                </article>
+
+                <article
+                  class="fb-card tilt-card"
+                  data-tilt="4"
+                  data-hover-video
+                  data-open-episode="fb2"
+                  data-cursor="FB LIVE ▶"
+                  data-cursor-color="#60A5FA"
+                  tabindex="0"
+                >
+                  <div class="fb-card__media">
+                    <img src="/images/hero-video-poster.jpg" alt="Facebook Live: Transmisión abierta con la comunidad" loading="lazy" />
+                    <video
+                      class="card-preview-video"
+                      src="/videos/hero-bg.mp4"
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      aria-hidden="true"
+                    ></video>
+                    <div class="vcard__gradient" aria-hidden="true"></div>
+                    <div class="vcard__top">
+                      <span class="fb-badge fb-badge--live">● FACEBOOK LIVE · REPLAY</span>
+                      <span class="vcard__pill">24:10</span>
+                    </div>
+                    <div class="vcard__play-center" aria-hidden="true"><span>▶</span></div>
+                  </div>
+                  <div class="fb-card__body">
+                    <div class="vcard__meta">
+                      <span>COLLAGE × CORTA · 31.4K vistas</span>
+                      <span>1.2K compartidos</span>
+                    </div>
+                    <h4 class="vcard__title">
+                      Mesa abierta con la comunidad: preguntas en vivo, cine y dirección de arte.
+                    </h4>
+                    <span class="vcard__link">Ver transmisión guardada ↗</span>
+                  </div>
+                </article>
+
+                <article
+                  class="fb-card fb-card--graphic tilt-card"
+                  data-tilt="4"
+                  data-open-social="fb3"
+                  data-cursor="VER PIEZA ↗"
+                  data-cursor-color="#6EC3A7"
+                  tabindex="0"
+                >
+                  <div class="fb-card__media">
+                    <img
+                      src="/images/social/social-que-se-viene-fb.jpg?v=2"
+                      alt="Portada Facebook 16:9: Micrófono COLAB Streaming — Qué es lo que se viene"
+                      loading="lazy"
+                    />
+                    <div class="vcard__top">
+                      <span class="fb-badge">FACEBOOK CAMPAÑA · 16:9</span>
+                    </div>
+                  </div>
+                  <div class="fb-card__body">
+                    <div class="vcard__meta">
+                      <span>TEMPORADA 2026 · LANZAMIENTO</span>
+                      <span>Formato 16:9</span>
+                    </div>
+                    <h4 class="vcard__title">
+                      ¿Qué es lo que se viene? — Nuevo micrófono, nuevos ciclos en vivo.
+                    </h4>
+                    <span class="vcard__link">Ver pieza completa ↗</span>
+                  </div>
+                </article>
+
+                <article
+                  class="fb-card fb-card--graphic tilt-card"
+                  data-tilt="4"
+                  data-open-social="fb4"
+                  data-cursor="VER PIEZA ↗"
+                  data-cursor-color="#FD6402"
+                  tabindex="0"
+                >
+                  <div class="fb-card__media">
+                    <img
+                      src="/images/social/social-cosmos-sofia-fb.jpg?v=2"
+                      alt="Portada Facebook Watch: COSMOS por Sofía Fernández — COLAB Streaming"
+                      loading="lazy"
+                    />
+                    <div class="vcard__top">
+                      <span class="fb-badge">FACEBOOK WATCH · ESTRENO</span>
+                    </div>
+                  </div>
+                  <div class="fb-card__body">
+                    <div class="vcard__meta">
+                      <span>COSMOS · CON SOFÍA FERNÁNDEZ</span>
+                      <span>Formato 16:9</span>
+                    </div>
+                    <h4 class="vcard__title">
+                      COSMOS por Sofía Fernández — Estreno exclusivo en video.
+                    </h4>
+                    <span class="vcard__link">Ver pieza completa ↗</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: HACÉ LUGAR EN TU SEMANA (GRILLA SEMANAL)
+           =================================================================== -->
+      <section id="grilla" class="section-dark grilla">
+        <div class="container grilla__grid">
+          <div class="reveal">
+            <span class="micro-eyebrow">GRILLA SEMANAL</span>
+            <h2 class="section-title">HACÉ LUGAR<br />EN TU SEMANA.</h2>
+            <p class="grilla__desc">
+              Elegí tu programa y sumate a la charla en tiempo real desde cualquier pantalla.
+            </p>
+          </div>
+
+          <ul class="schedule-list reveal" aria-label="Horarios de programación semanal">
+            <li class="schedule-row" data-open-live="cover">
+              <span class="schedule-row__day">LUNES</span>
+              <span class="schedule-row__show-wrap">
+                <span class="schedule-row__show schedule-row__show--cover">COVER</span>
+                <span class="schedule-row__live-pill">AL AIRE</span>
+              </span>
+              <span class="schedule-row__host">Mica Ríos</span>
+              <span class="schedule-row__time">18:00 — 20:00</span>
+            </li>
+            <li class="schedule-row" data-open-live="collage">
+              <span class="schedule-row__day">MARTES</span>
+              <span class="schedule-row__show-wrap">
+                <span class="schedule-row__show schedule-row__show--collage">COLLAGE</span>
+              </span>
+              <span class="schedule-row__host">Joaco Méndez</span>
+              <span class="schedule-row__time">19:00 — 21:00</span>
+            </li>
+            <li class="schedule-row" data-open-live="corta">
+              <span class="schedule-row__day">JUEVES</span>
+              <span class="schedule-row__show-wrap">
+                <span class="schedule-row__show schedule-row__show--corta">CORTA</span>
+              </span>
+              <span class="schedule-row__host">Juli Acosta</span>
+              <span class="schedule-row__time">20:00 — 22:00</span>
+            </li>
+            <li class="schedule-row" data-open-live="cosmos">
+              <span class="schedule-row__day">VIERNES</span>
+              <span class="schedule-row__show-wrap">
+                <span class="schedule-row__show schedule-row__show--cosmos">COSMOS</span>
+              </span>
+              <span class="schedule-row__host">Santi Ferrer</span>
+              <span class="schedule-row__time">18:00 — 20:00</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: ACÁ NO SOLO MIRÁS. HACÉS COLAB. (MINT MANIFESTO)
+           =================================================================== -->
+      <section id="comunidad" class="section-mint manifiesto">
+        <div class="container manifiesto__grid">
+          <div
+            class="manifiesto__photo manifiesto__video-card reveal"
+            data-open-episode="ep1"
+            data-cursor="VER BACKSTAGE ▶"
+            data-cursor-color="#0B141D"
+            role="button"
+            tabindex="0"
+            aria-label="Reproducir video detrás de escena del estudio COLAB"
+          >
+            <video
+              id="manifiesto-video"
+              src="/videos/studio-video-2.mp4"
+              poster="/images/studio2-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+            <span class="manifiesto__video-badge">● BACKSTAGE · ESTUDIO A</span>
+            <span class="manifiesto__video-play" aria-hidden="true">▶</span>
+          </div>
+
+          <div class="reveal">
+            <span class="micro-eyebrow">UN ESPACIO CREADO EN COMUNIDAD</span>
+            <h2 class="manifiesto__title">ACÁ NO SOLO<br />MIRÁS.<br />HACÉS COLAB.</h2>
+            <p class="manifiesto__copy">
+              Experimentamos, aprendemos haciendo y creamos en conjunto desde la curiosidad, la
+              autenticidad y las ganas de abrir la charla.
+            </p>
+            <button type="button" class="text-link text-link--dark" data-open-contact>
+              <span>Sumate a la comunidad</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 6: DEL OTRO LADO DEL MICRÓFONO (HOSTS)
+           =================================================================== -->
+      <section id="equipo" class="section-dark equipo">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title">DEL OTRO LADO DEL MICRÓFONO.</h2>
+            <span class="micro-eyebrow" style="margin: 0">CONOCÉ AL EQUIPO</span>
+          </div>
+
+          <div class="equipo__grid">
+            <article class="host-card host-card--cover reveal" data-open-live="cover">
+              <div class="host-card__frame">
+                <div class="host-card__img-wrap">
+                  <img src="/images/host-mica.jpg" alt="Mica Ríos" loading="lazy" />
+                  <span class="host-card__show-tag">COVER</span>
+                  <span class="host-card__mic-dot" aria-hidden="true">●</span>
+                </div>
+              </div>
+              <div class="host-card__info">
+                <div>
+                  <h3 class="host-card__name">MICA RÍOS</h3>
+                  <p class="host-card__role">Host de Cover · Música &amp; Cultura</p>
+                </div>
+                <span class="host-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article class="host-card host-card--collage reveal" data-open-live="collage">
+              <div class="host-card__frame">
+                <div class="host-card__img-wrap">
+                  <img src="/images/host-joaco.jpg" alt="Joaco Méndez" loading="lazy" />
+                  <span class="host-card__show-tag">COLLAGE</span>
+                  <span class="host-card__mic-dot" aria-hidden="true">●</span>
+                </div>
+              </div>
+              <div class="host-card__info">
+                <div>
+                  <h3 class="host-card__name">JOACO MÉNDEZ</h3>
+                  <p class="host-card__role">Host de Collage · Diseño &amp; Arte</p>
+                </div>
+                <span class="host-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article class="host-card host-card--corta reveal" data-open-live="corta">
+              <div class="host-card__frame">
+                <div class="host-card__img-wrap">
+                  <img src="/images/host-juli.jpg" alt="Juli Acosta" loading="lazy" />
+                  <span class="host-card__show-tag">CORTA</span>
+                  <span class="host-card__mic-dot" aria-hidden="true">●</span>
+                </div>
+              </div>
+              <div class="host-card__info">
+                <div>
+                  <h3 class="host-card__name">JULI ACOSTA</h3>
+                  <p class="host-card__role">Host de Corta · Cine &amp; Series</p>
+                </div>
+                <span class="host-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article class="host-card host-card--cosmos reveal" data-open-live="cosmos">
+              <div class="host-card__frame">
+                <div class="host-card__img-wrap">
+                  <img src="/images/host-santi.jpg" alt="Santi Ferrer" loading="lazy" />
+                  <span class="host-card__show-tag">COSMOS</span>
+                  <span class="host-card__mic-dot" aria-hidden="true">●</span>
+                </div>
+              </div>
+              <div class="host-card__info">
+                <div>
+                  <h3 class="host-card__name">SANTI FERRER</h3>
+                  <p class="host-card__role">Host de Cosmos · Ciencia &amp; Tech</p>
+                </div>
+                <span class="host-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 7: LA COMUNIDAD TE ACOMPAÑA (MERCH)
+           =================================================================== -->
+      <section id="tienda" class="section-light merch">
+        <div class="container merch__grid">
+          <div class="reveal">
+            <span class="micro-eyebrow">MERCH OFICIAL</span>
+            <h2 class="section-title">LA COMUNIDAD<br />TE ACOMPAÑA</h2>
+            <p class="merch__copy">
+              Objetos que nos representan. Llevate algo de COLAB fuera de la pantalla.
+            </p>
+            <button type="button" class="text-link text-link--dark" data-open-merch="funda">
+              <span>EXPLORAR TIENDA COLAB</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="merch__items">
+            <article class="merch-card reveal" data-open-merch="funda">
+              <div class="merch-card__img">
+                <img
+                  src="/images/merch-funda.jpg?v=2"
+                  alt="Funda blanca estampada COLAB Streaming con parche bordado central"
+                  loading="lazy"
+                />
+                <span class="merch-card__cta" aria-hidden="true">VER DETALLE ↗</span>
+              </div>
+              <div class="merch-card__footer">
+                <span>Funda</span>
+                <span class="merch-card__price">$28.900</span>
+              </div>
+            </article>
+
+            <article class="merch-card reveal" data-open-merch="vaso">
+              <div class="merch-card__img">
+                <img
+                  src="/images/merch-vaso.jpg"
+                  alt="Vaso térmico negro mate COLAB Streaming"
+                  loading="lazy"
+                />
+                <span class="merch-card__cta" aria-hidden="true">VER DETALLE ↗</span>
+              </div>
+              <div class="merch-card__footer">
+                <span>Vaso</span>
+                <span class="merch-card__price">$34.500</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         SECTION 8: FOOTER + FINAL CTA + THREE.JS HORIZON
+         =================================================================== -->
+    <footer class="site-footer">
+      <canvas id="footer-canvas" class="footer__canvas" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="footer-cta reveal">
+          <h2 class="footer-cta__title">TU MIRADA<br />TAMBIÉN CUENTA</h2>
+
+          <div class="footer-cta__side">
+            <p class="footer-cta__copy">
+              Conectá con Colab. Las próximas charlas y proyectos empiezan acá.
+            </p>
+            <button type="button" class="pill-btn" data-open-contact>
+              <span>Escribinos ahora</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <a href="#inicio" class="brand-logo brand-logo--footer" aria-label="Volver al inicio">
+            <img
+              src="/images/colab-logo-light.png"
+              alt="COLAB STREAMING"
+              width="221"
+              height="78"
+              loading="lazy"
+            />
+          </a>
+
+          <div class="footer-links">
+            <a href="#programas">Programas</a>
+            <a href="#episodios">Episodios</a>
+            <a href="#redes">Redes &amp; Reels</a>
+            <a href="#grilla">Grilla</a>
+            <a href="#tienda">Tienda</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+              Instagram ↗
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+              Facebook ↗
+            </a>
+          </div>
+
+          <div class="footer-legal">
+            <span>© 2026 COLAB STREAMING</span>
+            <button id="replay-loader" type="button" class="replay-loader-btn">
+              Ver intro
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         NATIVE <dialog> MODALS (Modern Web Guidance)
+         =================================================================== -->
+    <dialog id="live-dialog" class="colab-dialog" closedby="any" aria-labelledby="live-dialog-title">
+      <div class="dialog__head">
+        <h1 id="live-dialog-title" class="dialog__title">CANAL EN VIVO · COLAB</h1>
+        <button type="button" class="dialog__close" data-close-dialog aria-label="Cerrar reproductor en vivo">
+          ×
+        </button>
+      </div>
+      <div class="dialog__body">
+        <div class="live-player__pills" role="group" aria-label="Cambiar frecuencia en vivo">
+          <button type="button" class="freq-switch is-active" data-channel="cover" style="--switch-color: #6EC3A6">
+            Cover
+          </button>
+          <button type="button" class="freq-switch" data-channel="collage" style="--switch-color: #FF6501">
+            Collage
+          </button>
+          <button type="button" class="freq-switch" data-channel="corta" style="--switch-color: #FD5A93">
+            Corta
+          </button>
+          <button type="button" class="freq-switch" data-channel="cosmos" style="--switch-color: #FDB304">
+            Cosmos
+          </button>
+        </div>
+
+        <div class="live-player__screen">
+          <video
+            id="live-dialog-video"
+            src="/videos/studio-video-2.mp4"
+            poster="/images/studio2-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+          <div class="live-player__overlay">
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem;">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>SEÑAL HD EN DIRECTO</span>
+            </div>
+            <div>
+              <p id="live-dialog-schedule" style="margin: 0 0 0.25rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-light-muted);">
+                LUNES · 18:00 — 20:00 HS
+              </p>
+              <strong id="live-dialog-show" style="font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 0.02em;">
+                COVER — con Mica Ríos
+              </strong>
+              <p id="live-dialog-topic" style="margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--ink-light);">
+                En vivo desde Estudio A — Sesión acústica &amp; charla abierta
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="episode-dialog" class="colab-dialog colab-dialog--wide" closedby="any" aria-labelledby="ep-dialog-title">
+      <div class="dialog__head">
+        <h1 id="ep-dialog-title" class="dialog__title">EPISODIO EN VIDEO</h1>
+        <button type="button" class="dialog__close" data-close-dialog aria-label="Cerrar reproductor de episodio">
+          ×
+        </button>
+      </div>
+      <div class="dialog__body">
+        <div class="video-player-box">
+          <video id="ep-dialog-video" controls playsinline loop poster="/images/ep-mixer.jpg">
+            <source src="/videos/hero-bg.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div id="ep-dialog-meta" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cover);">
+          COVER · EP. 14 · 48:12
+        </div>
+        <p id="ep-dialog-desc" style="margin: 0; font-size: 0.94rem; color: var(--ink-light-muted);"></p>
+      </div>
+    </dialog>
+
+    <dialog id="reel-dialog" class="colab-dialog colab-dialog--reel" closedby="any" aria-labelledby="reel-dialog-title">
+      <div class="dialog__head">
+        <h1 id="reel-dialog-title" class="dialog__title">CLIP DEL ESTUDIO</h1>
+        <button type="button" class="dialog__close" data-close-dialog aria-label="Cerrar reel">
+          ×
+        </button>
+      </div>
+      <div class="dialog__body" style="padding: 1rem 1.25rem 1.35rem;">
+        <div class="reel-player-box">
+          <video id="reel-dialog-video" controls playsinline loop autoplay>
+            <source src="/videos/reel-mixer.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p id="reel-dialog-caption" style="margin: 0; font-size: 0.9rem; color: var(--ink-light);"></p>
+      </div>
+    </dialog>
+
+    <dialog id="social-dialog" class="colab-dialog colab-dialog--wide" closedby="any" aria-labelledby="social-dialog-title">
+      <div class="dialog__head">
+        <h1 id="social-dialog-title" class="dialog__title">CONTENIDO EN REDES</h1>
+        <button type="button" class="dialog__close" data-close-dialog aria-label="Cerrar vista de pieza">
+          ×
+        </button>
+      </div>
+      <div class="dialog__body">
+        <div class="social-lightbox__frame">
+          <img id="social-dialog-img" src="/images/social/social-que-se-viene-post.jpg" alt="Pieza audiovisual de COLAB" />
+          <video id="social-dialog-video" autoplay muted loop playsinline controls hidden></video>
+        </div>
+        <div id="social-dialog-meta" style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--cover);"></div>
+        <p id="social-dialog-desc" style="margin: 0; font-size: 0.94rem; color: var(--ink-light-muted);"></p>
+      </div>
+    </dialog>
+
+    <!-- Subtle magnetic cursor pill for desktop fine pointers -->
+    <div id="studio-cursor" class="studio-cursor" aria-hidden="true">
+      <span id="studio-cursor-label">VER</span>
+    </div>
+
+    <dialog id="merch-dialog" class="colab-dialog" closedby="any" aria-labelledby="merch-dialog-title">
+      <div class="dialog__head">
+        <h1 id="merch-dialog-title" class="dialog__title">TIENDA COLAB</h1>
+        <button type="button" class="dialog__close" data-close-dialog aria-label="Cerrar detalle de producto">
+          ×
+        </button>
+      </div>
+      <div class="dialog__body">
+        <div class="live-player__screen" style="aspect-ratio: 4 / 2.8;">
+          <img id="merch-dialog-img" src="/images/merch-funda.jpg" alt="Producto COLAB" style="opacity: 1;" />
+        </div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;">
+          <span id="merch-dialog-price" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--cover);"></span>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-light-muted);">EDICIÓN LIMITADA</span>
+        </div>
+        <p id="merch-dialog-desc" style="margin: 0; font-size: 0.94rem; color: var(--ink-light-muted);"></p>
+        <p id="merch-dialog-specs" style="margin: 0; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-light);"></p>
+        <button type="button" class="pill-btn" data-close-dialog style="width: fit-content;" autofocus>
+          <span>Reservar en comunidad</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="contact-dialog" class="colab-dialog" closedby="any" aria-labelledby="contact-dialog-title">
+      <div class="dialog__head">
+        <h1 id="contact-dialog-title" class="dialog__title">SUMATE A COLAB</h1>
+        <button type="button" class="dialog__close" data-close-dialog aria-label="Cerrar formulario de contacto">
+          ×
+        </button>
+      </div>
+      <div class="dialog__body">
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-light-muted);">
+          ¿Tenés una idea, propuesta de programa o querés formar parte de la comunidad? Escribinos.
+        </p>
+        <form id="contact-form" class="colab-form">
+          <label>
+            Nombre
+            <input type="text" name="name" placeholder="Tu nombre o proyecto" required autofocus />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="hola@ejemplo.com" required />
+          </label>
+          <label>
+            Frecuencia de interés
+            <select name="frequency">
+              <option value="cover">COVER — Música &amp; Cultura</option>
+              <option value="collage">COLLAGE — Diseño &amp; Arte</option>
+              <option value="corta">CORTA — Cine &amp; Series</option>
+              <option value="cosmos">COSMOS — Ciencia &amp; Tech</option>
+              <option value="general">Propuesta nueva / Comunidad</option>
+            </select>
+          </label>
+          <label>
+            Tu mensaje
+            <textarea name="message" placeholder="Contanos qué tenés en mente..." required></textarea>
+          </label>
+          <div id="form-feedback" class="form-feedback" hidden></div>
+          <button type="submit" class="pill-btn" style="width: fit-content;">
+            <span>Enviar mensaje</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
